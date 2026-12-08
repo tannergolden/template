@@ -1,0 +1,17 @@
+# What a person's own tools leave behind. Each person's global ignore file is the better home for
+# these; they are listed here too, so a new repository starts clean.
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# What the common toolchains write while they run: Python's compiled files and virtual
+# environments, and Node's installed packages. A repository adds its own build output here.
+__pycache__/
+.venv/
+node_modules/
+
+# Local environment files hold secrets and never leave the machine.
+.env
+.env.*
+!.env.example
