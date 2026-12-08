@@ -1,0 +1,9 @@
+# zizmor's settings for this repository's workflows.
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # The shared workflows are pinned to a full commit ID, as Continuous Integration & Delivery
+        # requires. Their IDs are 64 characters (SHA-256), which zizmor does not count as a pin, so
+        # this lets those pins through. Every other reference keeps zizmor's default.
+        tannergolden/.github/*: ref-pin
