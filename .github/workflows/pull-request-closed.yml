@@ -1,0 +1,24 @@
+name: Pull Request Closed
+
+# Deletes the branch of a pull request closed unmerged, once nothing else uses it. A merged
+# pull request's branch is left to GitHub's automatic deletion.
+# It calls the shared workflows in tannergolden/.github, pinned to one release.
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions: {}
+
+concurrency:
+  # One group per pull request; a pull request closes once, so nothing is cancelled.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  branch-cleanup:
+    name: branch-cleanup
+    permissions:
+      contents: write # delete the branch
+      pull-requests: read # find other pull requests that use it
+    uses: tannergolden/.github/.github/workflows/branch-cleanup.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0

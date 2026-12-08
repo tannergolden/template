@@ -1,0 +1,79 @@
+name: Schedule
+
+# The daily sweeps: scans the whole history for secrets and the workflows and root files for
+# drift, hands an item back to triage once its author answers, then closes what is left waiting,
+# and catches up the labels and issue statuses that runs with a read-only token, as Dependabot's
+# and a fork's are, left alone. The sweeps run on a schedule, since a comment trigger would run
+# with the commenter's input.
+# It calls the shared workflows in tannergolden/.github, pinned to one release.
+
+on:
+  schedule:
+    - cron: '13 5 * * *'
+
+permissions: {}
+
+jobs:
+  secret-scan:
+    name: secret-scan
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/secret-scan.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  workflow-lint:
+    name: workflow-lint
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/workflow-lint.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  hygiene:
+    name: hygiene
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/hygiene.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  needs-info:
+    name: needs-info
+    permissions:
+      issues: write # swap an issue's labels
+      pull-requests: write # swap a pull request's labels
+    uses: tannergolden/.github/.github/workflows/needs-info.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  stale:
+    name: stale
+    # After the Needs Info sweep, so an item whose author has just answered is not marked stale.
+    needs: needs-info
+    if: always()
+    permissions:
+      issues: write # mark and close stale issues
+      pull-requests: write # mark and close stale pull requests
+    uses: tannergolden/.github/.github/workflows/stale.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  issue-status:
+    name: issue-status
+    permissions:
+      contents: read # read the history a release holds
+      issues: write # set each issue's status label
+      pull-requests: read # read the issues a pull request closes
+    uses: tannergolden/.github/.github/workflows/issue-status.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  pr-size:
+    name: pr-size
+    permissions:
+      contents: read # read .gitattributes for generated files
+      pull-requests: write # set the size label
+    uses: tannergolden/.github/.github/workflows/pr-size.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  pr-labels:
+    name: pr-labels
+    permissions:
+      pull-requests: write # set the type and semver labels
+    uses: tannergolden/.github/.github/workflows/pr-labels.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  bot-pull-requests:
+    name: bot-pull-requests
+    permissions:
+      checks: read # name the checks that run on each pull request
+      contents: read # read the pull request template
+      pull-requests: write # rewrite a bot's pull request description
+    uses: tannergolden/.github/.github/workflows/bot-pull-requests.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0

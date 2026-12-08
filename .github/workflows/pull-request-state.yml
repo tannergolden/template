@@ -1,0 +1,25 @@
+name: Pull Request State
+
+# Moves the status label of each issue a pull request closes as the pull request opens, turns
+# draft or ready, and closes.
+# It calls the shared workflows in tannergolden/.github, pinned to one release.
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, converted_to_draft, closed]
+
+permissions: {}
+
+concurrency:
+  # One group per pull request, so its next change of state cancels the run it supersedes.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  issue-status:
+    name: issue-status
+    permissions:
+      contents: read # read the history a release holds
+      issues: write # set each issue's status label
+      pull-requests: read # read the issues a pull request closes
+    uses: tannergolden/.github/.github/workflows/issue-status.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0

@@ -1,0 +1,19 @@
+name: Issues
+
+# Marks an issue closed as completed with the status its fix has reached.
+# It calls the shared workflows in tannergolden/.github, pinned to one release.
+
+on:
+  issues:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  issue-status:
+    name: issue-status
+    permissions:
+      contents: read # read the history a release holds
+      issues: write # set each issue's status label
+      pull-requests: read # read the issues a pull request closes
+    uses: tannergolden/.github/.github/workflows/issue-status.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0

@@ -1,0 +1,73 @@
+name: Push
+
+# Checks every commit that lands on a long-lived branch, and tracks a failure there in an issue.
+# A topic branch is checked through its pull request, so its pushes run nothing here and its
+# pull request shows each check once. A promotion's head is a long-lived branch's tip, so its
+# pull request also lists the checks this push ran. Pushes also relabel the open pull requests
+# a change to their base puts in conflict.
+# It calls the shared workflows in tannergolden/.github, pinned to one release.
+
+on:
+  push:
+    branches: [Experimental, Development, Preview, Release]
+
+permissions: {}
+
+concurrency:
+  # One group per commit, so every commit that lands is checked, and none is cancelled.
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  secret-scan:
+    name: secret-scan
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/secret-scan.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  workflow-lint:
+    name: workflow-lint
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/workflow-lint.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  prose-lint:
+    name: prose-lint
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/prose-lint.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  license-check:
+    name: license-check
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/license-check.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+    with:
+      expected-license: none
+
+  hygiene:
+    name: hygiene
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/hygiene.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  merge-conflict:
+    name: merge-conflict
+    permissions:
+      pull-requests: write # read each pull request and set its conflict label
+    uses: tannergolden/.github/.github/workflows/merge-conflict.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  ci-failure:
+    name: ci-failure
+    needs:
+      - secret-scan
+      - workflow-lint
+      - prose-lint
+      - license-check
+      - hygiene
+    # Runs after every check, whatever their results.
+    if: always()
+    permissions:
+      actions: read # read the results of this run's other jobs
+      issues: write # open, comment on and close the tracking issue
+    uses: tannergolden/.github/.github/workflows/ci-failure.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0

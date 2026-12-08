@@ -1,0 +1,25 @@
+name: Release
+
+# Checks each version tag against Semantic Versioning and drafts its release.
+# It calls the shared workflows in tannergolden/.github, pinned to one release.
+# A job that builds and uploads assets goes after it, with needs: release.
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    permissions:
+      contents: write # draft the release, or fill in its notes
+    uses: tannergolden/.github/.github/workflows/release.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+    with:
+      release-branch: Release
+      prerelease-branch: Preview

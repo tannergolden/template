@@ -1,0 +1,96 @@
+name: Pull Request
+
+# Every gate a pull request passes before it merges, as Continuous Integration & Delivery sets:
+# the shared checks, its commits and title, the path its branch takes, its labels, and whether it
+# conflicts with its base. It runs on 'edited' too, so a title or base changed after the last push
+# is checked again before the squash merge, and on label changes, since 'type: deprecation' moves
+# the semver label. Every job runs on every event here, so no check shows as skipped.
+# It calls the shared workflows in tannergolden/.github, pinned to one release.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
+
+permissions: {}
+
+concurrency:
+  # One group per pull request, so its next event cancels the run it supersedes.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    name: secret-scan
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/secret-scan.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  dependency-review:
+    name: dependency-review
+    permissions:
+      contents: read # compare the dependency manifests
+    uses: tannergolden/.github/.github/workflows/dependency-review.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  sign-off:
+    name: sign-off
+    permissions:
+      contents: read # read the repository's commits
+      pull-requests: read # list the pull request's commits
+    uses: tannergolden/.github/.github/workflows/sign-off.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  workflow-lint:
+    name: workflow-lint
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/workflow-lint.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  prose-lint:
+    name: prose-lint
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/prose-lint.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  license-check:
+    name: license-check
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/license-check.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+    with:
+      expected-license: none
+
+  hygiene:
+    name: hygiene
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/hygiene.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  commit-lint:
+    name: commit-lint
+    permissions:
+      contents: read # read the repository's commits
+      pull-requests: read # list the pull request's commits
+    uses: tannergolden/.github/.github/workflows/commit-lint.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  branch-flow:
+    name: branch-flow
+    permissions: {}
+    uses: tannergolden/.github/.github/workflows/branch-flow.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  pr-size:
+    name: pr-size
+    permissions:
+      contents: read # read .gitattributes for generated files
+      pull-requests: write # set the size label
+    uses: tannergolden/.github/.github/workflows/pr-size.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  pr-labels:
+    name: pr-labels
+    permissions:
+      pull-requests: write # set the type and semver labels
+    uses: tannergolden/.github/.github/workflows/pr-labels.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
+
+  merge-conflict:
+    name: merge-conflict
+    permissions:
+      pull-requests: write # read each pull request and set its conflict label
+    uses: tannergolden/.github/.github/workflows/merge-conflict.yml@d7cca0c3d287b23a1d1033381290654fa49cb7db228af7226ffe59c98d711dc8 # Experimental, before v1.0.0
