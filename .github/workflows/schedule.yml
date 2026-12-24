@@ -1,0 +1,67 @@
+name: ⏰ Schedule
+
+# The daily sweeps: scans the whole history for secrets, checks the workflows and root files again,
+# hands an item back to triage once its author answers, closes what is left waiting, and catches up
+# the labels and statuses that a run with a read-only token left alone. In the first week of a month
+# it posts the summary of the month before to Discussions.
+# It runs at 12:41 pm UTC, the first time each day when midnight has passed in every time zone, so a
+# month is over everywhere before its summary posts. Run it by hand, from the Actions tab, after a
+# run that failed or that GitHub dropped.
+
+on:
+  schedule:
+    - cron: '41 12 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  # One run at a time, scheduled or by hand and from any branch, since every sweep acts on the
+  # whole repository: a run waits for the one before it rather than repeat its sweeps alongside
+  # it, and none is cancelled midway.
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  baseline-checks:
+    name: baseline-checks
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/baseline-checks.yml@v1.0.0-rc.4
+    with:
+      zizmor-online: true
+
+  daily-upkeep:
+    name: daily-upkeep
+    permissions:
+      checks: read # name the checks that run on each pull request
+      contents: read # read the pull request template
+      issues: write # swap an issue's labels, and mark and close stale issues
+      pull-requests: write # the same for pull requests, and rewrite a bot's description
+    uses: tannergolden/.github/.github/workflows/daily-upkeep.yml@v1.0.0-rc.4
+
+  issue-status:
+    name: issue-status
+    permissions:
+      contents: read # read the history a release holds
+      issues: write # set each issue's status label
+      pull-requests: read # read the issues a pull request closes
+    uses: tannergolden/.github/.github/workflows/issue-status.yml@v1.0.0-rc.4
+
+  pull-request-triage:
+    name: pull-request-triage
+    permissions:
+      contents: read # read .gitattributes, the version tags, the releases and their commits
+      issues: read # read the labels of the issues a pull request closes
+      pull-requests: write # set the size, type and semver labels, and the version note
+      vulnerability-alerts: read # find the Dependabot alerts a Dependabot pull request fixes
+    uses: tannergolden/.github/.github/workflows/pull-request-triage.yml@v1.0.0-rc.4
+
+  discussion-posts:
+    name: discussion-posts
+    permissions:
+      contents: read # read the forms and the releases
+      discussions: write # post the monthly summary, and close the automated posts that are done
+      issues: write # read the issues the monthly summary counts; the workflow's job asks for write
+      pull-requests: read # read the pull requests the monthly summary lists
+    uses: tannergolden/.github/.github/workflows/discussion-posts.yml@v1.0.0-rc.4

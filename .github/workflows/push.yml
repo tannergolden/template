@@ -1,0 +1,44 @@
+name: 📤 Push
+
+# Checks every commit that lands on a long-lived branch, and tracks a failure there in an issue. A
+# topic branch is checked through its pull request, so its pushes run nothing here. A push also
+# relabels the open pull requests that a change to their base puts in conflict.
+
+on:
+  push:
+    branches: [Experimental, Development, Preview, Release]
+
+permissions: {}
+
+concurrency:
+  # Each run gets a group of its own, so every commit that lands is checked, and none is cancelled.
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  baseline-checks:
+    name: baseline-checks
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/baseline-checks.yml@v1.0.0-rc.4
+
+  content-checks:
+    name: content-checks
+    permissions:
+      contents: read # check out the repository
+      pull-requests: write # read each pull request and set its conflict label
+    uses: tannergolden/.github/.github/workflows/content-checks.yml@v1.0.0-rc.4
+    with:
+      expected-license: none
+
+  ci-failure:
+    name: ci-failure
+    needs:
+      - baseline-checks
+      - content-checks
+    # Runs after every check, whatever their results.
+    if: always()
+    permissions:
+      actions: read # read the results of this run's other jobs
+      issues: write # open, comment on and close the tracking issue
+    uses: tannergolden/.github/.github/workflows/ci-failure.yml@v1.0.0-rc.4
