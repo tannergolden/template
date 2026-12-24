@@ -1,0 +1,15 @@
+# The top-most EditorConfig file: editors look no higher.
+root = true
+
+# Every file: UTF-8 without a byte order mark, LF line endings,
+# a newline at the end, and no space at the end of a line.
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# YAML and Markdown indent with two spaces, as Prettier writes them.
+[*.{yml,yaml,md}]
+indent_style = space
+indent_size = 2
