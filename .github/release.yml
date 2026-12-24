@@ -1,0 +1,42 @@
+# Sorts the pull requests in each release's generated notes into groups, most urgent first: what a
+# reader must act on, then what changed for them, then what supports the work. They build on the
+# groups Releases & Versioning sets. A pull request goes in the first group whose label it
+# carries, so a label added by hand, such as 'type: accessibility' or 'type: deprecation', comes
+# before the type label its title adds, and 'dependencies' before 'type: build'. Repository Labels
+# says which workflow or person applies each label.
+# https://github.com/tannergolden/standards/blob/HEAD/docs/references/Repository-Labels.md
+changelog:
+  exclude:
+    # Promotions and back-merges, whose pull requests are listed already.
+    labels: ['type: release']
+  categories:
+    # What a reader must act on.
+    - title: 💥 Breaking Changes
+      labels: ['semver: major']
+    - title: 🔒 Security Fixes
+      labels: ['type: security']
+    - title: ⚠️ Deprecations
+      labels: ['type: deprecation']
+    # What changed for them.
+    - title: ♿ Accessibility
+      labels: ['type: accessibility']
+    - title: ✨ Features
+      labels: ['type: feature']
+    - title: 🐛 Fixes
+      labels: ['type: bug']
+    - title: ⚡ Performance
+      labels: ['type: performance']
+    - title: ⏪ Reverts
+      labels: ['type: revert']
+    # What supports the work.
+    - title: 📚 Documentation
+      labels: ['type: documentation']
+    - title: ⬆️ Dependencies
+      labels: ['dependencies']
+    - title: 🧰 Maintenance
+      labels: ['type: build', 'type: chore']
+    - title: 📦 Other Changes
+      labels: ['*']
+      exclude:
+        # Changes no user can see.
+        labels: ['type: tests', 'type: ci', 'type: style', 'type: refactor']
