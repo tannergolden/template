@@ -1,0 +1,32 @@
+# Keeps the shared workflows these callers pin by a release's tag, and every action pinned by
+# commit, current, as Dependency Management sets. A repository adds an entry for each other kind of
+# pin it holds, such as its packages.
+version: 2
+updates:
+  # The workflows, an action at the root, and every composite action.
+  - package-ecosystem: 'github-actions'
+    directories: ['/', '/.github/actions/*']
+    schedule:
+      interval: 'weekly'
+    # A release must be a week old before Dependabot proposes it.
+    cooldown:
+      default-days: 7
+    # Titles read build(deps): and become the squash commit.
+    commit-message:
+      prefix: 'build'
+      include: 'scope'
+    # Branches start with build/, in lowercase with hyphens.
+    pull-request-branch-name:
+      prefix: 'build'
+      word-separator: '-'
+      branch-name-case: 'lowercase'
+    # Every pin of a workflow from tannergolden/.github moves in one pull request. Other minor
+    # and patch updates arrive together, and each other major update arrives alone. A group's
+    # name is one short word, since Dependabot builds the title from it.
+    groups:
+      workflows:
+        patterns: ['tannergolden/.github/*']
+      actions:
+        patterns: ['*']
+        exclude-patterns: ['tannergolden/.github/*']
+        update-types: ['minor', 'patch']

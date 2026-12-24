@@ -1,0 +1,144 @@
+<!--
+title: '🧩 REPOSITORY TEMPLATE'
+description: 'The starting point for every repository on this account: the root files each one holds and the callers that run the shared workflows. Read it before you make a repository from this template, then rewrite it for that repository.'
+type: index
+keywords: [starter, scaffold, use this template, root files, callers, shared workflows]
+-->
+
+<!-- markdownlint-disable MD041 -->
+
+<div align="center">
+
+# 🧩 REPOSITORY TEMPLATE
+
+<a name="top"></a>
+
+**The files every repository on this account starts with.**
+
+_Every repository starts from the same place._
+
+</div>
+
+---
+
+## 💡 What It Is
+
+This template holds only what every repository on this account needs, whatever its language:
+
+- **The root files** each repository holds: `.editorconfig`, `.gitattributes`, `.gitignore`,
+  `CODEOWNERS` and this README.
+- **The callers** in `.github/workflows/`, one for each kind of event. They run the shared workflows
+  in [`.github`](https://github.com/tannergolden/.github), each at a release's version tag.
+- **Dependabot's settings**, which raise those tags to each later release.
+- **The groups for release notes**, in `.github/release.yml`.
+- **An empty [docs index](docs/README.md)** for the repository's own pages.
+
+Everything else comes from elsewhere. `.github` serves the code of conduct, the contributing,
+security and support guides, and the issue, discussion and pull request forms. A repository made
+from this template uses them with nothing to copy.
+
+There is nothing to install, build or run here. The callers check each change.
+
+---
+
+## 🚀 Quick Start
+
+A repository starts on `Experimental`, and moves to `Development` once its first version works.
+
+1. **Make the repository.** Choose **Use this template**, then **Create a new repository**, and
+   leave **Include all branches** off. Branches copied from a template share no history, so no pull
+   request could join them. Keep the first commit GitHub writes, since it holds these files.
+2. **Cut the long-lived branches** from that commit, in a fresh clone, before anything is merged:
+
+   ```bash
+   git push origin HEAD:refs/heads/Experimental HEAD:refs/heads/Development HEAD:refs/heads/Preview HEAD:refs/heads/Release
+   ```
+
+3. **Make `Experimental` the default branch**, in the repository's settings.
+4. **Apply the account's settings.** Run the
+   [Repository Settings Workflow](https://github.com/tannergolden/.github/blob/HEAD/docs/operations/Repository-Settings-Workflow.md)
+   from `.github` with only this repository named, first to report and then to apply. It sets the
+   rulesets and creates the labels the callers use. Its summary lists what to set by hand.
+5. **Rewrite this README** in the first pull request: what the repository does, where to get help,
+   and the commands that set it up, lint, test and build it. In the same pull request, make the
+   changes [Fitting It To The Repository](#-fitting-it-to-the-repository) lists.
+6. **Build there.** Once the first version works, promote `Experimental` into `Development` by pull
+   request, then make `Development` the default branch. That promotion happens once.
+
+[Branching Strategy & Workflow](https://github.com/tannergolden/standards/blob/HEAD/docs/distribution/Branching-Strategy-&-Workflow.md)
+says what each branch is for.
+
+---
+
+## 🔧 Fitting It To The Repository
+
+- **To grant a license**, add a `LICENSE` file and pass its SPDX identifier, such as `MIT`, as
+  `expected-license` in both `pull-request.yml` and `push.yml`. Then change the License section and
+  the footer of the README, which say all rights are reserved.
+- **For a private repository**, remove the `dependency-review` job from `pull-request.yml`, since
+  GitHub cannot run it there. The daily `cron` in `schedule.yml` may name one day of the week
+  instead, to save Actions minutes. Undo both on every long-lived branch before it goes public.
+- **For a repository that never releases**, remove `release-tag.yml` and `.github/release.yml`. Pass
+  `release-label: ''` to `issue-status` in both `tracking.yml` and `schedule.yml`, or each fixed
+  issue waits for a release that never comes.
+- **For a repository with code**, add a workflow of its own beside the callers for its `lint`,
+  `test` and `build` jobs, and an entry in `.github/dependabot.yml` for its packages. Apply the
+  settings again once that workflow is on the default branch, so its jobs are required.
+
+[Calling The Workflows](https://github.com/tannergolden/.github/blob/HEAD/docs/distribution/Calling-The-Workflows.md)
+explains each caller, and every input it can pass.
+
+---
+
+## 💬 Getting Help
+
+- **Ask a question or suggest a change** in this repository's
+  [Discussions](https://github.com/tannergolden/template/discussions).
+- **Report a vulnerability privately**, as the
+  [security policy](https://github.com/tannergolden/.github/blob/HEAD/.github/SECURITY.md) says,
+  never in an issue or a discussion.
+- **[@tannergolden](https://github.com/tannergolden) maintains it.**
+
+---
+
+## 🔖 Releases
+
+This template follows [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) (SemVer).
+Each release records a set of files that passed their checks together. **Use this template** copies
+the default branch as it stands, never a release, and a repository takes nothing from a later one.
+
+Only `v1.0.0` has a release candidate. A later release has none, since no repository can pin this
+template to try a candidate first. That sets aside
+[Pre-Releases](https://github.com/tannergolden/standards/blob/HEAD/docs/distribution/Releases-&-Versioning.md#pre-releases)
+in the standards for this repository alone. One made from it follows them.
+
+---
+
+## 📜 License
+
+No license is granted: all rights reserved. Under GitHub's Terms of Service, other GitHub users can
+still view and fork this public repository, as GitHub's page _Licensing a repository_ explains.
+
+---
+
+## 🔗 See Also
+
+- [Repository Defaults](https://github.com/tannergolden/.github): the community files and shared
+  workflows behind every repository.
+- [Callers](https://github.com/tannergolden/.github/blob/HEAD/docs/references/Callers.md): what each
+  caller runs, and what it grants.
+- [Documentation](docs/README.md): this repository's own pages.
+
+---
+
+<div align="center">
+
+**Start here, and add only what the repository needs.**
+
+[↑ Back to Top](#top)
+
+<br />
+
+Built with ❤️ by [@tannergolden](https://github.com/tannergolden). All rights reserved.
+
+</div>

@@ -1,0 +1,61 @@
+name: 🔀 Pull Request
+
+# Every gate a pull request passes before it merges: the shared checks, its commits and title, the
+# path its branch takes, its labels, and whether it conflicts with its base. It runs on 'edited'
+# too, so a title or base changed after the last push is checked again, and on label changes, since
+# a label can move the semver label. On a closed pull request no merge is left to gate, so each job
+# that gates one skips there, and pull-request-triage still runs. A caller holds only calling jobs:
+# this repository's own lint, test and build go in a workflow of their own.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
+
+permissions: {}
+
+concurrency:
+  # One group per pull request, so its next event cancels the run it supersedes.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  baseline-checks:
+    name: baseline-checks
+    if: github.event.pull_request.state == 'open'
+    permissions:
+      contents: read # check out the repository
+    uses: tannergolden/.github/.github/workflows/baseline-checks.yml@v1.0.0-rc.4
+
+  dependency-review:
+    name: dependency-review
+    if: github.event.pull_request.state == 'open'
+    permissions:
+      contents: read # compare the dependency manifests
+    uses: tannergolden/.github/.github/workflows/dependency-review.yml@v1.0.0-rc.4
+
+  pull-request-checks:
+    name: pull-request-checks
+    if: github.event.pull_request.state == 'open'
+    permissions:
+      contents: read # read the repository's commits
+      pull-requests: read # list the pull request's commits
+    uses: tannergolden/.github/.github/workflows/pull-request-checks.yml@v1.0.0-rc.4
+
+  content-checks:
+    name: content-checks
+    if: github.event.pull_request.state == 'open'
+    permissions:
+      contents: read # check out the repository
+      pull-requests: write # read each pull request and set its conflict label
+    uses: tannergolden/.github/.github/workflows/content-checks.yml@v1.0.0-rc.4
+    with:
+      expected-license: none
+
+  pull-request-triage:
+    name: pull-request-triage
+    permissions:
+      contents: read # read .gitattributes, the version tags, the releases and their commits
+      issues: read # read the labels of the issues a pull request closes
+      pull-requests: write # set the size, type and semver labels, and the version note
+      vulnerability-alerts: read # find the Dependabot alerts a Dependabot pull request fixes
+    uses: tannergolden/.github/.github/workflows/pull-request-triage.yml@v1.0.0-rc.4

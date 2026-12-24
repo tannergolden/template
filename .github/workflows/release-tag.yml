@@ -1,0 +1,55 @@
+name: 🏷️ Release Tag
+
+# Checks each version tag against Semantic Versioning and drafts its release with its notes. Once a
+# full release is published, but not a pre-release, it announces the release in Discussions and
+# takes 'status: awaiting release' off the issues it ships. A full release sends both published and
+# released, whose runs go one at a time, and the second finds nothing left to do. A pre-release
+# turned into a full release sends released alone.
+
+on:
+  push:
+    tags: ['v*.*.*']
+  release:
+    types: [published, released]
+
+permissions: {}
+
+concurrency:
+  # One group per event and tag: GitHub keeps one run of a group pending and cancels it when a
+  # newer one queues, so the run of a tag's push and that of its release never cancel each other.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    permissions:
+      contents: write # draft the release, or fill in its notes
+      pull-requests: read # read each pull request the release holds, for its semver label, and the one that left a single-parent release commit
+    uses: tannergolden/.github/.github/workflows/release.yml@v1.0.0-rc.4
+
+  discussion-posts:
+    name: discussion-posts
+    # After the release job, so a release it publishes at once is announced from the tag push.
+    needs: release
+    # A tag's push and its release can both post for it, so this job keeps a group of its own,
+    # keyed on the tag alone: one waits for the other, and then finds the post it started.
+    concurrency:
+      group: ${{ github.workflow }}-discussion-posts-${{ github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: read # read the forms, the releases and the commits they hold
+      discussions: write # start the release's post in Announcements
+      issues: write # unused on a release; the workflow's job asks for it
+      pull-requests: read # read the labels and description of each pull request released
+    uses: tannergolden/.github/.github/workflows/discussion-posts.yml@v1.0.0-rc.4
+
+  issue-status:
+    name: issue-status
+    # After the release job, so a release it publishes at once is handled from the tag push.
+    needs: release
+    permissions:
+      contents: read # read the commit that closed an issue, and the history a release holds
+      issues: write # set each issue's status label
+      pull-requests: read # read the issues a pull request closes
+    uses: tannergolden/.github/.github/workflows/issue-status.yml@v1.0.0-rc.4
