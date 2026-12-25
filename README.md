@@ -59,10 +59,12 @@ A repository starts on `Experimental`, and moves to `Development` once its first
    [Repository Settings Workflow](https://github.com/tannergolden/.github/blob/HEAD/docs/operations/Repository-Settings-Workflow.md)
    from `.github` with only this repository named, first to report and then to apply. It sets the
    rulesets and creates the labels the callers use. Its summary lists what to set by hand.
-5. **Rewrite this README** in the first pull request: what the repository does, where to get help,
+5. **Apply them once more** in a public repository, after CodeQL's first analysis has finished.
+   Until then, a serious CodeQL alert does not block a merge.
+6. **Rewrite this README** in the first pull request: what the repository does, where to get help,
    and the commands that set it up, lint, test and build it. In the same pull request, make the
    changes [Fitting It To The Repository](#-fitting-it-to-the-repository) lists.
-6. **Build there.** Once the first version works, promote `Experimental` into `Development` by pull
+7. **Build there.** Once the first version works, promote `Experimental` into `Development` by pull
    request, then make `Development` the default branch. That promotion happens once.
 
 [Branching Strategy & Workflow](https://github.com/tannergolden/standards/blob/HEAD/docs/distribution/Branching-Strategy-&-Workflow.md)
@@ -103,14 +105,12 @@ explains each caller, and every input it can pass.
 
 ## 🔖 Releases
 
-This template follows [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) (SemVer).
-Each release records a set of files that passed their checks together. **Use this template** copies
-the default branch as it stands, never a release, and a repository takes nothing from a later one.
+This template has no releases, and nothing is promoted past `Development` unless it ships something.
+**Use this template** copies the default branch as it stands, never a release, and a repository
+takes nothing from a later change.
 
-Only `v1.0.0` has a release candidate. A later release has none, since no repository can pin this
-template to try a candidate first. That sets aside
-[Pre-Releases](https://github.com/tannergolden/standards/blob/HEAD/docs/distribution/Releases-&-Versioning.md#pre-releases)
-in the standards for this repository alone. One made from it follows them.
+A repository made from it that does ship something keeps `release-tag.yml` and follows
+[Releases & Versioning](https://github.com/tannergolden/standards/blob/HEAD/docs/distribution/Releases-&-Versioning.md).
 
 ---
 
