@@ -105,14 +105,12 @@ explains each caller, and every input it can pass.
 
 ## 🔖 Releases
 
-This template follows [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) (SemVer).
-Each release records a set of files that passed their checks together. **Use this template** copies
-the default branch as it stands, never a release, and a repository takes nothing from a later one.
+This template has no releases, and nothing is promoted past `Development` unless it ships something.
+**Use this template** copies the default branch as it stands, never a release, and a repository
+takes nothing from a later change.
 
-Only `v1.0.0` has a release candidate. A later release has none, since no repository can pin this
-template to try a candidate first. That sets aside
-[Pre-Releases](https://github.com/tannergolden/standards/blob/HEAD/docs/distribution/Releases-&-Versioning.md#pre-releases)
-in the standards for this repository alone. One made from it follows them.
+A repository made from it that does ship something keeps `release-tag.yml` and follows
+[Releases & Versioning](https://github.com/tannergolden/standards/blob/HEAD/docs/distribution/Releases-&-Versioning.md).
 
 ---
 
