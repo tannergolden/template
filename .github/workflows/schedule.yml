@@ -27,7 +27,7 @@ jobs:
     name: baseline-checks
     permissions:
       contents: read # check out the repository
-    uses: tannergolden/.github/.github/workflows/baseline-checks.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/baseline-checks.yml@v1.0.1
     with:
       zizmor-online: true
 
@@ -38,7 +38,7 @@ jobs:
       contents: read # read the pull request template
       issues: write # swap an issue's labels, and mark and close stale issues
       pull-requests: write # the same for pull requests, and rewrite a bot's description
-    uses: tannergolden/.github/.github/workflows/daily-upkeep.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/daily-upkeep.yml@v1.0.1
 
   issue-status:
     name: issue-status
@@ -46,7 +46,7 @@ jobs:
       contents: read # read the history a release holds
       issues: write # set each issue's status label
       pull-requests: read # read the issues a pull request closes
-    uses: tannergolden/.github/.github/workflows/issue-status.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/issue-status.yml@v1.0.1
 
   pull-request-triage:
     name: pull-request-triage
@@ -55,7 +55,7 @@ jobs:
       issues: read # read the labels of the issues a pull request closes
       pull-requests: write # set the size, type and semver labels, and the version note
       vulnerability-alerts: read # find the Dependabot alerts a Dependabot pull request fixes
-    uses: tannergolden/.github/.github/workflows/pull-request-triage.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/pull-request-triage.yml@v1.0.1
 
   discussion-posts:
     name: discussion-posts
@@ -64,4 +64,4 @@ jobs:
       discussions: write # post the monthly summary, and close the automated posts that are done
       issues: write # read the issues the monthly summary counts; the workflow's job asks for write
       pull-requests: read # read the pull requests the monthly summary lists
-    uses: tannergolden/.github/.github/workflows/discussion-posts.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/discussion-posts.yml@v1.0.1

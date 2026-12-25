@@ -24,14 +24,14 @@ jobs:
     if: github.event.pull_request.state == 'open'
     permissions:
       contents: read # check out the repository
-    uses: tannergolden/.github/.github/workflows/baseline-checks.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/baseline-checks.yml@v1.0.1
 
   dependency-review:
     name: dependency-review
     if: github.event.pull_request.state == 'open'
     permissions:
       contents: read # compare the dependency manifests
-    uses: tannergolden/.github/.github/workflows/dependency-review.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/dependency-review.yml@v1.0.1
 
   pull-request-checks:
     name: pull-request-checks
@@ -39,7 +39,7 @@ jobs:
     permissions:
       contents: read # read the repository's commits
       pull-requests: read # list the pull request's commits
-    uses: tannergolden/.github/.github/workflows/pull-request-checks.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/pull-request-checks.yml@v1.0.1
 
   content-checks:
     name: content-checks
@@ -47,7 +47,7 @@ jobs:
     permissions:
       contents: read # check out the repository
       pull-requests: write # read each pull request and set its conflict label
-    uses: tannergolden/.github/.github/workflows/content-checks.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/content-checks.yml@v1.0.1
     with:
       expected-license: none
 
@@ -58,4 +58,4 @@ jobs:
       issues: read # read the labels of the issues a pull request closes
       pull-requests: write # set the size, type and semver labels, and the version note
       vulnerability-alerts: read # find the Dependabot alerts a Dependabot pull request fixes
-    uses: tannergolden/.github/.github/workflows/pull-request-triage.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/pull-request-triage.yml@v1.0.1

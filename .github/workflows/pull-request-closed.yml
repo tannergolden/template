@@ -20,4 +20,4 @@ jobs:
     permissions:
       contents: write # delete the branch
       pull-requests: read # find other pull requests that use it
-    uses: tannergolden/.github/.github/workflows/branch-cleanup.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/branch-cleanup.yml@v1.0.1
