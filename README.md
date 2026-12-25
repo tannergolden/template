@@ -59,10 +59,12 @@ A repository starts on `Experimental`, and moves to `Development` once its first
    [Repository Settings Workflow](https://github.com/tannergolden/.github/blob/HEAD/docs/operations/Repository-Settings-Workflow.md)
    from `.github` with only this repository named, first to report and then to apply. It sets the
    rulesets and creates the labels the callers use. Its summary lists what to set by hand.
-5. **Rewrite this README** in the first pull request: what the repository does, where to get help,
+5. **Apply them once more** in a public repository, after CodeQL's first analysis has finished.
+   Until then, a serious CodeQL alert does not block a merge.
+6. **Rewrite this README** in the first pull request: what the repository does, where to get help,
    and the commands that set it up, lint, test and build it. In the same pull request, make the
    changes [Fitting It To The Repository](#-fitting-it-to-the-repository) lists.
-6. **Build there.** Once the first version works, promote `Experimental` into `Development` by pull
+7. **Build there.** Once the first version works, promote `Experimental` into `Development` by pull
    request, then make `Development` the default branch. That promotion happens once.
 
 [Branching Strategy & Workflow](https://github.com/tannergolden/standards/blob/HEAD/docs/distribution/Branching-Strategy-&-Workflow.md)
