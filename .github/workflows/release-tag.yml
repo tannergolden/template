@@ -26,7 +26,7 @@ jobs:
     permissions:
       contents: write # draft the release, or fill in its notes
       pull-requests: read # read each pull request the release holds, for its semver label, and the one that left a single-parent release commit
-    uses: tannergolden/.github/.github/workflows/release.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/release.yml@v1.0.1
 
   discussion-posts:
     name: discussion-posts
@@ -42,7 +42,7 @@ jobs:
       discussions: write # start the release's post in Announcements
       issues: write # unused on a release; the workflow's job asks for it
       pull-requests: read # read the labels and description of each pull request released
-    uses: tannergolden/.github/.github/workflows/discussion-posts.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/discussion-posts.yml@v1.0.1
 
   issue-status:
     name: issue-status
@@ -52,4 +52,4 @@ jobs:
       contents: read # read the commit that closed an issue, and the history a release holds
       issues: write # set each issue's status label
       pull-requests: read # read the issues a pull request closes
-    uses: tannergolden/.github/.github/workflows/issue-status.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/issue-status.yml@v1.0.1

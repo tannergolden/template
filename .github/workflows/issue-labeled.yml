@@ -25,4 +25,4 @@ jobs:
       discussions: write # find the Q&A category; the workflow's job asks for write
       issues: write # comment on the question, and close it
       pull-requests: read # unused on an issue; the workflow's job asks for it
-    uses: tannergolden/.github/.github/workflows/discussion-posts.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/discussion-posts.yml@v1.0.1

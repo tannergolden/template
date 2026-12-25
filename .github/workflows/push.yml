@@ -20,14 +20,14 @@ jobs:
     name: baseline-checks
     permissions:
       contents: read # check out the repository
-    uses: tannergolden/.github/.github/workflows/baseline-checks.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/baseline-checks.yml@v1.0.1
 
   content-checks:
     name: content-checks
     permissions:
       contents: read # check out the repository
       pull-requests: write # read each pull request and set its conflict label
-    uses: tannergolden/.github/.github/workflows/content-checks.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/content-checks.yml@v1.0.1
     with:
       expected-license: none
 
@@ -41,4 +41,4 @@ jobs:
     permissions:
       actions: read # read the results of this run's other jobs
       issues: write # open, comment on and close the tracking issue
-    uses: tannergolden/.github/.github/workflows/ci-failure.yml@v1.0.0-rc.4
+    uses: tannergolden/.github/.github/workflows/ci-failure.yml@v1.0.1
