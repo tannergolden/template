@@ -32,14 +32,13 @@ behind them are the account's [standards](https://github.com/tannergolden/standa
 
 ## 📖 Read First
 
-| Before you change                                  | Read                                                                                            |
-| :------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
-| Anything, before your first commit or pull request | The [contributing guide][contributing] and the [pull request template][template]                |
-| A page in `docs/`, or the README                   | [Documentation](docs/README.md) and [Document Styling & Formatting][styling]                    |
-| Anything that needs research first                 | [Research](docs/research/README.md), for a report that already answers it and how to save yours |
-| A caller in `.github/workflows/`                   | [Calling The Workflows][calling]                                                                |
-| This file                                          | [Agent Instruction Files][agent-files]                                                          |
-| **Fill in:** each kind of change made only here    | The page to read before making it                                                               |
+| Before you change                                  | Read                                                                             |
+| :------------------------------------------------- | :------------------------------------------------------------------------------- |
+| Anything, before your first commit or pull request | The [contributing guide][contributing] and the [pull request template][template] |
+| A page in `docs/`, or the README                   | [Documentation](docs/README.md) and [Document Styling & Formatting][styling]     |
+| A caller in `.github/workflows/`                   | [Calling The Workflows][calling]                                                 |
+| This file                                          | [Agent Instruction Files][agent-files]                                           |
+| **Fill in:** each kind of change made only here    | The page to read before making it                                                |
 
 [contributing]: https://github.com/tannergolden/.github/blob/HEAD/.github/CONTRIBUTING.md
 [template]: https://github.com/tannergolden/.github/blob/HEAD/.github/pull_request_template.md
