@@ -27,8 +27,8 @@ This template holds only what every repository on this account needs, whatever i
 
 - **The root files** each repository holds: `.editorconfig`, `.gitattributes`, `.gitignore`,
   `CODEOWNERS` and this README.
-- **A starting [`AGENTS.md`](AGENTS.md)**, which tells AI agents how to work in the repository. Lines
-  marked **Fill in** wait for its own facts.
+- **A blank [`AGENTS.md`](AGENTS.md)**, the layout for what AI agents must know about one repository.
+  It sets no rules of its own.
 - **The callers** in `.github/workflows/`, one for each kind of event. They run the shared workflows
   in [`.github`](https://github.com/tannergolden/.github), each at a release's version tag.
 - **Dependabot's settings**, which raise those tags to each later release.
