@@ -27,6 +27,8 @@ This template holds only what every repository on this account needs, whatever i
 
 - **The root files** each repository holds: `.editorconfig`, `.gitattributes`, `.gitignore`,
   `CODEOWNERS` and this README.
+- **A starting [`AGENTS.md`](AGENTS.md)**, which tells AI agents how to work in the repository. Lines
+  marked **Fill in** wait for its own facts.
 - **The callers** in `.github/workflows/`, one for each kind of event. They run the shared workflows
   in [`.github`](https://github.com/tannergolden/.github), each at a release's version tag.
 - **Dependabot's settings**, which raise those tags to each later release.
@@ -63,8 +65,9 @@ A repository starts on `Experimental`, and moves to `Development` once its first
 5. **Apply them once more** in a public repository, after CodeQL's first analysis has finished.
    Until then, a serious CodeQL alert does not block a merge.
 6. **Rewrite this README** in the first pull request: what the repository does, where to get help,
-   and the commands that set it up, lint, test and build it. In the same pull request, make the
-   changes [Fitting It To The Repository](#-fitting-it-to-the-repository) lists.
+   and the commands that set it up, lint, test and build it. In the same pull request, fill in
+   [`AGENTS.md`](AGENTS.md), and make the changes
+   [Fitting It To The Repository](#-fitting-it-to-the-repository) lists.
 7. **Build there.** Once the first version works, promote `Experimental` into `Development` by pull
    request, then make `Development` the default branch. That promotion happens once.
 
