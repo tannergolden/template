@@ -31,7 +31,8 @@ This template holds only what every repository on this account needs, whatever i
   in [`.github`](https://github.com/tannergolden/.github), each at a release's version tag.
 - **Dependabot's settings**, which raise those tags to each later release.
 - **The groups for release notes**, in `.github/release.yml`.
-- **An empty [docs index](docs/README.md)** for the repository's own pages.
+- **A [docs index](docs/README.md)** for the repository's own pages, and an empty folder for its
+  [research reports](docs/research/README.md).
 
 Everything else comes from elsewhere. `.github` serves the code of conduct, the contributing,
 security and support guides, and the issue, discussion and pull request forms. A repository made
