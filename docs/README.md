@@ -34,7 +34,10 @@ to the shared standards. Agents read them before they change anything here.
 
 ## 🗂️ Pages
 
-None yet. Add each page here as it is written, with a line on what it covers.
+- [Research](research/README.md): the reports on what was looked into, and how to write and recheck
+  one.
+
+Add each page here as it is written, with a line on what it covers.
 
 ---
 
