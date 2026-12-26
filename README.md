@@ -29,6 +29,8 @@ This template holds only what every repository on this account needs, whatever i
   `CODEOWNERS` and this README.
 - **A blank [`AGENTS.md`](AGENTS.md)**, the layout for what AI agents must know about one repository.
   It sets no rules of its own.
+- **A blank [`.agents/PROMPTS.md`](.agents/PROMPTS.md)**, the layout for prompts that only one
+  repository needs. It holds no prompts of its own.
 - **The callers** in `.github/workflows/`, one for each kind of event. They run the shared workflows
   in [`.github`](https://github.com/tannergolden/.github), each at a release's version tag.
 - **Dependabot's settings**, which raise those tags to each later release.
@@ -64,7 +66,7 @@ A repository starts on `Experimental`, and moves to `Development` once its first
    Until then, a serious CodeQL alert does not block a merge.
 6. **Rewrite this README** in the first pull request: what the repository does, where to get help,
    and the commands that set it up, lint, test and build it. In the same pull request, fill in
-   [`AGENTS.md`](AGENTS.md), and make the changes
+   [`AGENTS.md`](AGENTS.md) and [`.agents/PROMPTS.md`](.agents/PROMPTS.md), and make the changes
    [Fitting It To The Repository](#-fitting-it-to-the-repository) lists.
 7. **Build there.** Once the first version works, promote `Experimental` into `Development` by pull
    request, then make `Development` the default branch. That promotion happens once.
@@ -97,7 +99,8 @@ explains each caller, and every input it can pass.
 ## 📚 Documentation
 
 The [documentation](docs/README.md) says how each part of this repository works, and links to the
-standard behind it.
+standard behind it. [Prompts](.agents/PROMPTS.md) holds ready-made requests to give an AI agent for
+work that only this repository has.
 
 ---
 
