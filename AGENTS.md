@@ -40,8 +40,7 @@ anything.
 
 ## ✅ Checks
 
-**Fill in:** the commands that lint, test and build this repository, only the ones that were run and
-passed, and what must be true before a change is done.
+**Fill in:** the lint, test and build commands, each run and passing, and when a change is done.
 
 ---
 
