@@ -51,7 +51,7 @@ What was looked into, and what was found.
 
 ## 🔗 See Also
 
-- [Repository Template](../README.md): the files every repository on the account starts with.
+- [README](../README.md): what this repository is for, and how to start.
 - [Standards](https://github.com/tannergolden/standards/blob/HEAD/docs/README.md): every rule these
   pages carry out.
 
