@@ -40,8 +40,6 @@ Everything else comes from elsewhere. `.github` serves the code of conduct, the 
 security and support guides, and the issue, discussion and pull request forms. A repository made
 from this template uses them with nothing to copy.
 
-There is nothing to install, build or run here. The callers check each change.
-
 ---
 
 ## 🚀 Quick Start
@@ -96,10 +94,18 @@ explains each caller, and every input it can pass.
 
 ---
 
+## 📚 Documentation
+
+The [documentation](docs/README.md) says how each part of this repository works, and links to the
+standard behind it.
+
+---
+
 ## 💬 Getting Help
 
 - **Ask a question or suggest a change** in this repository's
-  [Discussions](https://github.com/tannergolden/template/discussions).
+  [Discussions](https://github.com/tannergolden/template/discussions), as the
+  [support guide](https://github.com/tannergolden/.github/blob/HEAD/.github/SUPPORT.md) says.
 - **Report a vulnerability privately**, as the
   [security policy](https://github.com/tannergolden/.github/blob/HEAD/.github/SECURITY.md) says,
   never in an issue or a discussion.
@@ -118,6 +124,13 @@ A repository made from it that does ship something keeps `release-tag.yml` and f
 
 ---
 
+## ✅ Checks
+
+Nothing here is installed, built or run, so there is no command to run before a push. The callers
+run the shared checks on each pull request.
+
+---
+
 ## 📜 License
 
 No license is granted: all rights reserved. Under GitHub's Terms of Service, other GitHub users can
@@ -131,7 +144,6 @@ still view and fork this public repository, as GitHub's page _Licensing a reposi
   workflows behind every repository.
 - [Callers](https://github.com/tannergolden/.github/blob/HEAD/docs/references/Callers.md): what each
   caller runs, and what it grants.
-- [Documentation](docs/README.md): this repository's own pages.
 
 ---
 

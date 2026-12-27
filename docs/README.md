@@ -1,8 +1,8 @@
 <!--
 title: '📚 DOCUMENTATION'
-description: 'The index of the pages this repository keeps about itself: how it works and the rules it adds to the shared standards. Read it before you change the repository, and list every new page here.'
+description: 'Every page about how this repository works, grouped by the part of the work it covers, with where to start for a task. Read it to find the page you need.'
 type: index
-keywords: [documentation, repository docs, index]
+keywords: [table of contents, documentation map, where to start]
 -->
 
 <!-- markdownlint-disable MD041 -->
@@ -13,9 +13,9 @@ keywords: [documentation, repository docs, index]
 
 <a name="top"></a>
 
-**Every page on how this repository works.**
+**Every page about how this repository works, and what each one covers.**
 
-_Rules shared by every repository live elsewhere; this repository's own live here._
+_How each part works here, and which standard says why._
 
 </div>
 
@@ -23,27 +23,43 @@ _Rules shared by every repository live elsewhere; this repository's own live her
 
 ## 💡 How To Read These
 
-These pages hold what only this repository needs: how its parts fit together, and any rule it adds
-to the shared standards. Agents read them before they change anything here.
+These pages say how this repository works. The
+[standards](https://github.com/tannergolden/standards/blob/HEAD/docs/README.md) set the rules they
+carry out, and each page links to the standard behind it rather than repeating it.
 
-- **A page explains one thing**, and links to what it builds on instead of repeating it.
-- **The code is the final word.** If a page and a file disagree, the file wins, and the same change
-  fixes the page.
+Each folder has a section below, added with its first page.
 
 ---
 
-## 🗂️ Pages
+## 🧭 Where To Start
 
-- [Research](research/README.md): the reports on what was looked into, and how to write and recheck
-  one.
+| To                                         | Read                           |
+| :----------------------------------------- | :----------------------------- |
+| Look into a question, or recheck an answer | [Research](research/README.md) |
 
-Add each page here as it is written, with a line on what it covers.
+---
+
+## 🔬 Research
+
+What was looked into, and what was found.
+
+| Document                       | Covers                                                                |
+| :----------------------------- | :-------------------------------------------------------------------- |
+| [Research](research/README.md) | The reports on what was looked into, and how to write and recheck one |
+
+---
+
+## 🔗 See Also
+
+- [Repository Template](../README.md): the files every repository on the account starts with.
+- [Standards](https://github.com/tannergolden/standards/blob/HEAD/docs/README.md): every rule these
+  pages carry out.
 
 ---
 
 <div align="center">
 
-**One page for each thing worth explaining.**
+**How it works, kept beside the files that do the work.**
 
 [↑ Back to Top](#top)
 
