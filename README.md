@@ -138,7 +138,7 @@ work that only this repository has.
 ## 🔖 Releases
 
 This template has no releases, and nothing is promoted past `Development` unless it ships something.
-**Use this template** copies the default branch as it stands, never a release, and a repository
+**Use this template** copies the default branch as it stands, and a repository
 takes nothing from a later change.
 
 A repository made from it that does ship something keeps `release-tag.yml` and follows
