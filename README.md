@@ -49,25 +49,33 @@ A repository starts on `Experimental`, and moves to `Development` once its first
 
 1. **Make the repository.** Choose **Use this template**, then **Create a new repository**, and
    leave **Include all branches** off. Branches copied from a template share no history, so no pull
-   request could join them. Keep the first commit GitHub writes, since it holds these files.
-2. **Cut the long-lived branches** from that commit, in a fresh clone, before anything is merged:
+   request could join them.
+2. **Reword the first commit**, in a fresh clone. GitHub names it `Initial commit`, which is not a
+   Conventional Commit. Keep the commit itself, since it holds these files:
 
    ```bash
-   git push origin HEAD:refs/heads/Experimental HEAD:refs/heads/Development HEAD:refs/heads/Preview HEAD:refs/heads/Release
+   git commit --amend --gpg-sign --signoff -m "chore(repository): 🌱 start from the template" -m "It brings the files every repository on this account starts with."
    ```
 
-3. **Make `Experimental` the default branch**, in the repository's settings.
-4. **Apply the account's settings.** Run the
+3. **Cut the long-lived branches** from that commit, before anything is merged. The same push
+   replaces the first commit on GitHub, so do it before the settings are applied:
+
+   ```bash
+   git push --force-with-lease origin HEAD:refs/heads/Experimental HEAD:refs/heads/Development HEAD:refs/heads/Preview HEAD:refs/heads/Release
+   ```
+
+4. **Make `Experimental` the default branch**, in the repository's settings.
+5. **Apply the account's settings.** Run the
    [Repository Settings Workflow](https://github.com/tannergolden/.github/blob/HEAD/docs/operations/Repository-Settings-Workflow.md)
    from `.github` with only this repository named, first to report and then to apply. It sets the
    rulesets and creates the labels the callers use. Its summary lists what to set by hand.
-5. **Apply them once more** in a public repository, after CodeQL's first analysis has finished.
+6. **Apply them once more** in a public repository, after CodeQL's first analysis has finished.
    Until then, a serious CodeQL alert does not block a merge.
-6. **Rewrite this README** in the first pull request: what the repository does, where to get help,
+7. **Rewrite this README** in the first pull request: what the repository does, where to get help,
    and the commands that set it up, lint, test and build it. In the same pull request, fill in
    [`AGENTS.md`](AGENTS.md) and [`.agents/PROMPTS.md`](.agents/PROMPTS.md), and make the changes
    [Fitting It To The Repository](#-fitting-it-to-the-repository) lists.
-7. **Build there.** Once the first version works, promote `Experimental` into `Development` by pull
+8. **Build there.** Once the first version works, promote `Experimental` into `Development` by pull
    request, then make `Development` the default branch. That promotion happens once.
 
 [Branching Strategy & Workflow](https://github.com/tannergolden/standards/blob/HEAD/docs/distribution/Branching-Strategy-&-Workflow.md)
