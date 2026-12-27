@@ -25,8 +25,7 @@ _Copy one, paste it, and send it._
 
 - **Copy a prompt** with the button at the top right of its block, and paste it into an agent that
   works in this repository.
-- **Or use it by name**: paste [Use A Prompt By Name][by-name], at the top of the universal prompts,
-  to tell an agent which prompt to use and which page it is on.
+- **Use it by name** with [Use A Prompt By Name][by-name], the first of the universal prompts.
 - **Add a line under it** to narrow it down, or to paste what it asks for.
 
 Paste no secrets or personal details. Rules and commands are in [`AGENTS.md`](../AGENTS.md).
