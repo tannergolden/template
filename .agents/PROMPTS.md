@@ -29,8 +29,7 @@ _Copy one, paste it, and send it._
   to tell an agent which prompt to use and which page it is on.
 - **Add a line under it** to narrow it down, or to paste what it asks for.
 
-Paste no key, token, password or personal detail. The rules and commands an agent follows here are
-in [`AGENTS.md`](../AGENTS.md), so no prompt repeats them.
+Paste no secrets or personal details. Rules and commands are in [`AGENTS.md`](../AGENTS.md).
 
 ---
 
