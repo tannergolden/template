@@ -20,13 +20,13 @@ updates:
       prefix: 'build'
       word-separator: '-'
       branch-name-case: 'lowercase'
-    # Every pin of a workflow from tannergolden/.github moves in one pull request. Other minor
-    # and patch updates arrive together, and each other major update arrives alone. A group's
-    # name is one short word, since Dependabot builds the title from it.
+    # Every pin of a workflow from this account's repositories moves in one pull request. Other
+    # minor and patch updates arrive together, and each other major update arrives alone. A
+    # group's name is one short word, since Dependabot builds the title from it.
     groups:
       workflows:
-        patterns: ['tannergolden/.github/*']
+        patterns: ['tannergolden/*']
       actions:
         patterns: ['*']
-        exclude-patterns: ['tannergolden/.github/*']
+        exclude-patterns: ['tannergolden/*']
         update-types: ['minor', 'patch']
