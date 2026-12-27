@@ -8,7 +8,7 @@
 
 **Ready-made prompts for the work only this repository has.**
 
-_Name one or copy it, and add your details._
+_Copy one, paste it, and send it._
 
 </div>
 
@@ -23,12 +23,12 @@ _Name one or copy it, and add your details._
 
 ## 🚀 How To Use One
 
-- **Name it to an agent** that works in this repository, such as "use Name The Task from
-  `.agents/PROMPTS.md`", with your details in the same message.
-- **Or copy it** with the button at the top right of its block, and replace each placeholder in
-  double braces, such as `{{WHAT_TO_CHANGE}}`, with your details.
+- **Copy a prompt** with the button at the top right of its block, and paste it into an agent that
+  works in this repository.
+- **Or name it**, such as "use Name The Task from `.agents/PROMPTS.md`".
+- **Add a line under it** to narrow it down, or to paste what it asks for.
 
-Give it no key, token, password or personal detail. The rules and commands an agent follows here are
+Paste no key, token, password or personal detail. The rules and commands an agent follows here are
 in [`AGENTS.md`](../AGENTS.md), so no prompt repeats them.
 
 ---
@@ -43,15 +43,20 @@ in [`AGENTS.md`](../AGENTS.md), so no prompt repeats them.
 
 ## 📝 The Prompts
 
-**Fill in:** a section for each prompt, named for its task and laid out like the one below. Leave out
-a prompt that would work in any repository, since this page holds only what is particular to this
-one.
+**Fill in:** a section for each prompt, named for its task and laid out like the one below. Leave
+out a prompt that would work in any repository, since this page holds only what is particular to
+this one.
+
+**Write each to work as it is, with nothing to fill in.** Say where the agent finds a detail: this
+conversation, the branch, the latest failed run or a file here. Where the result depends on what a
+person wants, have it ask them first, one question at a time, and only what the repository cannot
+tell it. Use a placeholder, such as `{{VERSION}}`, only when nothing else works.
 
 ### Name The Task
 
 ```text
 <context>
-The goal and why it matters, then what the agent cannot find by itself: {{WHAT_ONLY_YOU_KNOW}}
+The goal and why it matters, then where to find the details and what to ask about first.
 </context>
 
 <task>
