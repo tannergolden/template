@@ -5,6 +5,12 @@ Thumbs.db
 *.swp
 *~
 
+# What an AI agent keeps here for one person: the extra checkouts Claude Code works in, and personal
+# settings and instructions. Shared rules go in AGENTS.md.
+.claude/worktrees/
+.claude/settings.local.json
+CLAUDE.local.md
+
 # What the common toolchains write while they run: Python's compiled files and virtual
 # environments, and Node's installed packages. A repository adds its own build output here.
 __pycache__/
