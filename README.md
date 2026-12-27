@@ -25,14 +25,13 @@ _Every repository starts from the same place._
 
 This template holds only what every repository on this account needs, whatever its language:
 
-- **The root files** each repository holds: `.editorconfig`, `.gitattributes`, `.gitignore`,
-  `CODEOWNERS` and this README.
+- **The root files**: `.editorconfig`, `.gitattributes`, `.gitignore`, `CODEOWNERS` and this README.
 - **A blank [`AGENTS.md`](AGENTS.md)**, the layout for what AI agents must know about one repository.
   It sets no rules of its own.
 - **A blank [`.agents/PROMPTS.md`](.agents/PROMPTS.md)**, the layout for prompts that only one
-  repository needs. It holds no prompts of its own.
-- **The callers** in `.github/workflows/`, one for each kind of event. They run the shared workflows
-  in [`.github`](https://github.com/tannergolden/.github), each at a release's version tag.
+  repository needs. It holds none.
+- **The callers** in `.github/workflows/`, which run the shared workflows in
+  [`.github`](https://github.com/tannergolden/.github) at a release's version tag.
 - **Dependabot's settings**, which raise those tags to each later release.
 - **The groups for release notes**, in `.github/release.yml`.
 - **A [docs index](docs/README.md)** for the repository's own pages, and an empty folder for its
