@@ -23,9 +23,8 @@ _How each part works here, and which standard says why._
 
 ## 💡 How To Read These
 
-These pages say how this repository works. The
-[standards](https://github.com/tannergolden/standards/blob/HEAD/docs/README.md) set the rules they
-carry out, and each page links to the standard behind it rather than repeating it.
+These pages say how this repository works, and link to the
+[standards](https://github.com/tannergolden/standards/blob/HEAD/docs/README.md) behind them instead of repeating them.
 
 The index below has a section for each folder, written from what each page says of itself. To change
 a row, change the page it comes from.
@@ -44,57 +43,43 @@ a row, change the page it comes from.
 
 ## ⚖️ Decision Records
 
-The decisions that shaped this repository, and why each was made.
-
-More in [its README](adrs/README.md).
+The decisions that shaped this repository, and why each was made. [Decision Records index](adrs/README.md)
 
 ---
 
 ## 🚚 Distribution
 
-How what this repository holds is checked, released and taken up.
-
-More in [its README](distribution/README.md).
+How what this repository holds is checked, released and taken up. [Distribution index](distribution/README.md)
 
 ---
 
 ## 🌱 Introduction
 
-What to know before working on this repository.
-
-More in [its README](introduction/README.md).
+What to know before working on this repository. [Introduction index](introduction/README.md)
 
 ---
 
 ## 🔧 Operations
 
-What keeps running between changes, and how to look after it.
-
-More in [its README](operations/README.md).
+What keeps running between changes, and how to look after it. [Operations index](operations/README.md)
 
 ---
 
 ## 📖 References
 
-What each part holds, what reads it, and why it is there.
-
-More in [its README](references/README.md).
+What each part holds, what reads it, and why it is there. [References index](references/README.md)
 
 ---
 
 ## 🔬 Research
 
-What was looked into, what was found, and when it was last checked.
-
-More in [its README](research/README.md).
+What was looked into, what was found, and when it was last checked. [Research index](research/README.md)
 
 ---
 
 ## 📐 Technical
 
-How this repository is built, and how its parts fit together.
-
-More in [its README](technical/README.md).
+How this repository is built, and how its parts fit together. [Technical index](technical/README.md)
 
 <!-- end of generated block -->
 

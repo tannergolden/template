@@ -49,8 +49,7 @@ its prompts and skills are the universal ones. Its folder also has:
 
 - **A repository's own rules** go in [`AGENTS.md`](../AGENTS.md) at the root, where every tool looks
   for them.
-- **Anything universal** goes in `intelligence` and reaches each agent from there. Never copy it
-  into another repository.
+- **Anything universal** goes in `intelligence` and reaches each agent from there. Never copy it.
 - **A file that only one tool reads** goes nowhere in a repository. Say it in `AGENTS.md`, or here.
 
 ---
