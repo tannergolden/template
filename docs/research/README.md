@@ -59,6 +59,14 @@ None yet.
 
 ---
 
+## 🔗 See Also
+
+- [Decision Records](../adrs/README.md): what was decided from what was found.
+- [References](../references/README.md): the facts that work rests on day to day.
+- [Documentation](../README.md): every page about how this repository works.
+
+---
+
 <div align="center">
 
 **Check the date before you trust the answer.**
