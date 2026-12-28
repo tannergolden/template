@@ -23,9 +23,8 @@ _How each part works here, and which standard says why._
 
 ## 💡 How To Read These
 
-These pages say how this repository works. The
-[standards](https://github.com/tannergolden/standards/blob/HEAD/docs/README.md) set the rules they
-carry out, and each page links to the standard behind it rather than repeating it.
+These pages say how this repository works, and link to the
+[standards](https://github.com/tannergolden/standards/blob/HEAD/docs/README.md) behind them instead of repeating them.
 
 The index below has a section for each folder, written from what each page says of itself. To change
 a row, change the page it comes from.

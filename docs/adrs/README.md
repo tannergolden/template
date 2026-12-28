@@ -23,8 +23,7 @@ _One record for each, kept even once it is replaced._
 
 ## 📂 What Goes Here
 
-- **One record for each decision that is hard to undo**, or that someone will ask about: what was
-  decided, what else was considered, and what follows from it.
+- **One record for each decision that is hard to undo or will be asked about**, with the options and effects.
 - **Named by its number and title**, such as `ADR-0001-Record-Architecture-Decisions.md`. A number
   is never used twice.
 - **Never rewritten once accepted.** A later record replaces it, and each links the other.

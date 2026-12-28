@@ -23,8 +23,7 @@ _Start here, then go to the work._
 
 ## 📂 What Goes Here
 
-- **What this repository is for**, past what the root README has room for: who it serves, and what
-  it leaves to others.
+- **What this repository is for**, past what the root README has room for: who it serves, and its limits.
 - **The ideas behind it**, which a reader needs before the other pages make sense.
 - **How to get set up**, where that takes more than the README's few steps.
 

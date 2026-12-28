@@ -24,10 +24,8 @@ _Look here before you research anything._
 ## 💡 How It Works
 
 1. **Look for a report that fits** before any research, and build on it.
-2. **Check its date.** Once `verified` is missing or over three months old, check every claim
-   against its source again, or redo the research. Then update the report before you rely on it.
-3. **Save what you find as a report here**, whoever did the research, person or agent. Update the
-   report that fits instead of adding a second.
+2. **Check its date.** If `verified` is missing or over three months old, recheck every claim and update it first.
+3. **Save all research as a report here**, by a person or an agent. Update the one that fits before adding another.
 4. **Leave out what is private**: personal details, credentials, and the name or contents of any
    private repository.
 
