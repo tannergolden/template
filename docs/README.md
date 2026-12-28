@@ -27,7 +27,8 @@ These pages say how this repository works. The
 [standards](https://github.com/tannergolden/standards/blob/HEAD/docs/README.md) set the rules they
 carry out, and each page links to the standard behind it rather than repeating it.
 
-Each folder has a section below, added with its first page.
+The index below has a section for each folder, written from what each page says of itself. To change
+a row, change the page it comes from.
 
 ---
 
@@ -39,13 +40,15 @@ Each folder has a section below, added with its first page.
 
 ---
 
+<!-- documentation index: written from the pages, so change a page and not this block -->
+
 ## 🔬 Research
 
-What was looked into, and what was found.
+What was looked into, what was found, and when it was last checked.
 
-| Document                       | Covers                                                                |
-| :----------------------------- | :-------------------------------------------------------------------- |
-| [Research](research/README.md) | The reports on what was looked into, and how to write and recheck one |
+More in [its README](research/README.md).
+
+<!-- end of generated block -->
 
 ---
 
