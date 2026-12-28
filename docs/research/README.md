@@ -51,7 +51,11 @@ verified: 2026-12-26
 
 ## 🗂️ Reports
 
-None yet. Add each report here as it is written, with a line on the question it answers.
+<!-- documentation index: written from the pages, so change a page and not this block -->
+
+None yet.
+
+<!-- end of generated block -->
 
 ---
 
