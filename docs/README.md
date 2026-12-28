@@ -42,11 +42,59 @@ a row, change the page it comes from.
 
 <!-- documentation index: written from the pages, so change a page and not this block -->
 
+## ⚖️ Decision Records
+
+The decisions that shaped this repository, and why each was made.
+
+More in [its README](adrs/README.md).
+
+---
+
+## 🚚 Distribution
+
+How what this repository holds is checked, released and taken up.
+
+More in [its README](distribution/README.md).
+
+---
+
+## 🌱 Introduction
+
+What to know before working on this repository.
+
+More in [its README](introduction/README.md).
+
+---
+
+## 🔧 Operations
+
+What keeps running between changes, and how to look after it.
+
+More in [its README](operations/README.md).
+
+---
+
+## 📖 References
+
+What each part holds, what reads it, and why it is there.
+
+More in [its README](references/README.md).
+
+---
+
 ## 🔬 Research
 
 What was looked into, what was found, and when it was last checked.
 
 More in [its README](research/README.md).
+
+---
+
+## 📐 Technical
+
+How this repository is built, and how its parts fit together.
+
+More in [its README](technical/README.md).
 
 <!-- end of generated block -->
 

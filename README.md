@@ -34,8 +34,7 @@ This template holds only what every repository on this account needs, whatever i
   [`.github`](https://github.com/tannergolden/.github) at a release's version tag.
 - **Dependabot's settings**, which raise those tags to each later release.
 - **The groups for release notes**, in `.github/release.yml`.
-- **A [docs index](docs/README.md)** for the repository's own pages, and an empty folder for its
-  [research reports](docs/research/README.md).
+- **A [docs index](docs/README.md)** and a folder for each kind of page, with what goes in it.
 
 Everything else comes from elsewhere. `.github` serves the code of conduct, the contributing,
 security and support guides, and the issue, discussion and pull request forms. A repository made
@@ -108,15 +107,16 @@ explains each caller, and every input it can pass.
 A repository takes nothing from a later change here, so it falls behind until someone brings the
 change across. This table says what is the same in every repository, and what each one makes its own:
 
-| File                                            | The same everywhere                                                                     | Each repository's own                                                                                     |
-| :---------------------------------------------- | :-------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------- |
-| `.editorconfig`, `.gitattributes`, `.gitignore` | Every line here                                                                         | Lines for its own languages, file types and build output, added below                                     |
-| `CODEOWNERS`                                    | The owner's line                                                                        | More owners, once it has them                                                                             |
-| Callers in `.github/workflows/`                 | The names, events, permissions and jobs, and the release each call pins, or a later one | The inputs under `with:`, and what [Fitting It To The Repository](#-fitting-it-to-the-repository) changes |
-| `.github/dependabot.yml`                        | The `github-actions` entry                                                              | An entry for each kind of package it uses                                                                 |
-| `.github/release.yml`                           | All of it, where the repository releases                                                | Nothing                                                                                                   |
-| `docs/README.md`, `docs/research/README.md`     | All but the rows of Where To Start, and the index, which is written from the pages      | Its pages                                                                                                 |
-| `README.md`, `AGENTS.md`, `.agents/PROMPTS.md`  | The layout                                                                              | Every word that describes the repository                                                                  |
+| File                                                          | The same everywhere                                                                                                                     | Each repository's own                                                                                     |
+| :------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------- |
+| `.editorconfig`, `.gitattributes`, `.gitignore`               | Every line here                                                                                                                         | Lines for its own languages, file types and build output, added below                                     |
+| `CODEOWNERS`                                                  | The owner's line                                                                                                                        | More owners, once it has them                                                                             |
+| Callers in `.github/workflows/`                               | The names, events, permissions and jobs, and the release each call pins, or a later one                                                 | The inputs under `with:`, and what [Fitting It To The Repository](#-fitting-it-to-the-repository) changes |
+| `.github/dependabot.yml`                                      | The `github-actions` entry                                                                                                              | An entry for each kind of package it uses                                                                 |
+| `.github/release.yml`                                         | All of it, where the repository releases                                                                                                | Nothing                                                                                                   |
+| `docs/README.md`                                              | All but the rows of Where To Start, and the index, which is written from the pages                                                      | Its pages                                                                                                 |
+| The README of `.agents/`, `tests/` and each folder in `docs/` | All but the index, which is written from the pages. Copy the one for `tests/` from [`.github`](https://github.com/tannergolden/.github) | Its pages                                                                                                 |
+| `README.md`, `AGENTS.md`, `.agents/PROMPTS.md`                | The layout                                                                                                                              | Every word that describes the repository                                                                  |
 
 Anything a repository holds that this template does not is its own, and is never a difference to
 remove.
